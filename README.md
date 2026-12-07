@@ -2,28 +2,32 @@
 
 A self-hostable workspace for planning and tracking AI-assisted short-film production.
 
-## Working features in this repository
+## Working features
 
 - FastAPI backend with interactive API docs
 - SQLite persistence for film projects and scenes
-- Create, list, and retrieve film projects
-- Add, list, and delete scenes inside a project
+- Create, list, and retrieve projects
+- Add, list, and delete scenes
 - Browser dashboard at `/dashboard`
-- Dockerfile and Docker Compose setup
-- Health endpoint and automated test workflow on GitHub Actions
+- Optional AI story-outline endpoint using an OpenAI-compatible chat-completions API
+- Docker setup, health endpoint, and GitHub Actions tests
+
+## What AI currently does
+
+When you configure `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL` in your local `.env`, the API can request a story outline for an existing project using `POST /projects/{project_id}/generate-outline`. Without credentials it returns a clear configuration error. The generated outline is returned to the caller; it is not yet saved as a screenplay document.
 
 ## Not implemented yet
 
-This is not yet an end-to-end AI video generator. LLM script generation, image/video generation, voice synthesis, rendering, background job queue, YouTube publishing, and WhatsApp notifications are not connected. The dashboard currently provides project and scene planning only.
+Image/video generation, voice synthesis, editing/rendering, persistent screenplay versioning, background job queue, YouTube publishing, and WhatsApp notifications are not connected. The current dashboard manages projects and scenes; the outline endpoint is available in the API docs.
 
 ## Run locally
 
 1. Install Python 3.12 or newer.
 2. Create and activate a virtual environment.
-3. Install dependencies: `pip install -r requirements.txt`
-4. Copy `.env.example` to `.env`.
+3. Install: `pip install -r requirements.txt`
+4. Copy `.env.example` to `.env` and optionally add an OpenAI-compatible provider key.
 5. Start: `uvicorn app.main:app --reload`
-6. Open `http://127.0.0.1:8000/dashboard` or API docs at `http://127.0.0.1:8000/docs`.
+6. Dashboard: `http://127.0.0.1:8000/dashboard`; API docs: `http://127.0.0.1:8000/docs`.
 
 See [docs/SETUP.md](docs/SETUP.md).
 
