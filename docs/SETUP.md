@@ -45,3 +45,18 @@ Run `pytest` from the repository root.
 - SQLite data is stored in `data/ai_film_studio.db` by default.
 - Keep real API keys only in your local `.env`; never commit them.
 - External generation and publishing services are not connected in Phase 1.
+
+
+## Enable AI story outlines
+
+The AI outline feature uses an OpenAI-compatible chat-completions endpoint. In your local `.env`, set:
+
+```env
+LLM_API_KEY=your_provider_key
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_MODEL=gpt-4o-mini
+```
+
+Use the exact base URL and model identifier provided by your chosen compatible provider. Restart the server after changing environment values. Open a project in the dashboard and click **Generate outline**. The result is returned to the dashboard; it is not automatically saved as a screenplay yet.
+
+Never paste a real API key into GitHub, chat messages, screenshots, or committed files. Keep it only in your local `.env`.
