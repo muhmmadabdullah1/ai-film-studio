@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Film Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="sidebar"><div class="brand">◈ AI FILM STUDIO</div><p class="muted">PRODUCTION WORKSPACE</p><a class="active" href="/dashboard">Overview</a><a href="#projects">Projects</a><a href="#workflow">Workflow</a><div class="side-note">Phase 1 · Local workspace</div></aside>
+<main>
+<header><div><p class="eyebrow">YOUR CREATIVE CONTROL ROOM</p><h1>Film production workspace</h1><p class="muted">Plan stories, organise scenes and track each project.</p></div><span class="status"><i></i> API workspace</span></header>
+<section class="stats"><article><span>Total projects</span><strong id="total">0</strong></article><article><span>Draft projects</span><strong id="drafts">0</strong></article><article><span>Scenes planned</span><strong id="scenes">0</strong></article></section>
+<section class="panel" id="projects"><div class="panel-head"><div><p class="eyebrow">WORKSPACE</p><h2>Your projects</h2></div><button id="newProject">+ New project</button></div><div id="projectList" class="project-list"><p class="muted">Loading projects…</p></div></section>
+<section class="panel" id="workflow"><p class="eyebrow">PRODUCTION PIPELINE</p><h2>From idea to final film</h2><div class="pipeline"><div><b>01</b><strong>Story & script</strong><small>Plan the concept and screenplay</small></div><div><b>02</b><strong>Scene breakdown</strong><small>Build shots and dialogue</small></div><div><b>03</b><strong>Visuals & voice</strong><small>Connect image, video and voice tools</small></div><div><b>04</b><strong>Review & export</strong><small>Human review before publishing</small></div></div><p class="notice">AI generation and publishing providers are not connected yet. This dashboard currently manages projects and scenes only.</p></section>
+</main>
+<dialog id="projectDialog"><form id="projectForm"><div class="panel-head"><h2>New film project</h2><button type="button" class="ghost" id="closeDialog">✕</button></div><label>Film title<input name="title" maxlength="200" required placeholder="The Deep Signal"></label><label>Story idea<textarea name="premise" rows="4" placeholder="A mysterious signal rises from the ocean…"></textarea></label><label>Language<input name="language" value="English"></label><button type="submit">Create project</button><p id="formError" class="error"></p></form></dialog>
+<dialog id="detailDialog"><div class="panel-head"><div><p class="eyebrow">PROJECT DETAILS</p><h2 id="detailTitle"></h2></div><button class="ghost" id="closeDetail">✕</button></div><p id="detailPremise" class="muted"></p><div class="panel-head"><h3>Scenes</h3><button id="addScene">+ Add scene</button></div><div id="sceneList"></div><p class="muted tiny">Scene prompts and dialogue are stored as planning notes; generation is not active yet.</p></dialog>
+<script src="/static/app.js"></script>
+</body></html>
