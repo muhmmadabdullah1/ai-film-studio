@@ -8,3 +8,5 @@ window.openProject=async id=>{selected=id;try{const [p,scenes]=await Promise.all
 window.removeScene=async id=>{if(!confirm("Delete this scene?"))return;try{await api(`/projects/${selected}/scenes/${id}`,{method:"DELETE"});openProject(selected);load()}catch(e){alert(e.message)}};
 $("#addScene").onclick=async()=>{const number=Number(prompt("Scene number?"));if(!Number.isInteger(number)||number<1)return;const description=prompt("What happens in this scene?")||"";const dialogue=prompt("Dialogue (optional):")||"";const duration=Number(prompt("Duration in seconds?", "6"))||6;try{await api(`/projects/${selected}/scenes`,{method:"POST",body:JSON.stringify({scene_number:number,description,dialogue,duration_seconds:duration})});openProject(selected);load()}catch(e){alert(e.message)}};
 load();
+
+$("#generateOutline").onclick=async()=>{if(!selected)return;const out=$("#outlineResult");out.textContent="Generating outline…";$("#generateOutline").disabled=true;try{const result=await api(`/projects/${selected}/generate-outline`,{method:"POST"});out.textContent=result.outline}catch(e){out.textContent=e.message}finally{$("#generateOutline").disabled=false}};
