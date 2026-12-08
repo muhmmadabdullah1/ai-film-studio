@@ -36,5 +36,10 @@ You are the user's end-to-end film production agent. Work inside this repository
 5. Verify the export and write `production-report.md`.
 6. Prepare thumbnail and YouTube metadata. Connect OAuth if needed; obtain approval; upload; return the confirmed YouTube URL.
 
+## Media provider execution
+- For video shots, use the fal.ai adapter in `providers/fal_video.py` with `FAL_KEY`, `FAL_VIDEO_MODEL`, and the selected model's required `FAL_VIDEO_REQUEST_JSON` fields. Save returned files into the active project's `assets/video` directory.
+- For narration, use `providers/elevenlabs_tts.py` with `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`; save MP3s under `assets/audio`.
+- Image generation uses the connected agent image tool unless a dedicated image adapter is added. Never create fake placeholder media.
+
 ## CLI
 Run `python scripts/studio.py doctor`, `new`, `render`, or `youtube-status`. See `docs/ANTIGRAVITY.md` and `docs/YOUTUBE.md`.
