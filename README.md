@@ -1,42 +1,50 @@
 # AI Film Studio
 
-A self-hostable workspace for planning and tracking AI-assisted short-film production.
+An Antigravity-ready AI film production skill with project scaffolding, a fal.ai video adapter, ElevenLabs voice generation, FFmpeg assembly, and YouTube upload support.
 
-## Working features
+## Install as an Antigravity Skill
 
-- FastAPI backend with interactive API docs
-- SQLite persistence for film projects and scenes
-- Create, list, and retrieve projects
-- Add, list, and delete scenes
-- Browser dashboard at `/dashboard`
-- Optional AI story-outline endpoint using an OpenAI-compatible chat-completions API
-- Docker setup, health endpoint, and GitHub Actions tests
+Give Antigravity this repository URL and ask it to install the skill:
 
-## What AI currently does
+`https://github.com/muhmmadabdullah1/ai-film-studio`
 
-When you configure `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL` in your local `.env`, the API can request a story outline for an existing project using `POST /projects/{project_id}/generate-outline`. Without credentials it returns a clear configuration error. The generated outline is returned to the caller; it is not yet saved as a screenplay document.
+Skill instructions: [SKILL.md](SKILL.md). Antigravity discovery entry: [.agent/skills/ai-film-studio/SKILL.md](.agent/skills/ai-film-studio/SKILL.md).
 
-## Not implemented yet
+## Included
 
-Image/video generation, voice synthesis, editing/rendering, persistent screenplay versioning, background job queue, YouTube publishing, and WhatsApp notifications are not connected. The current dashboard manages projects and scenes; the outline endpoint is available in the API docs.
+- Production workflow for research, story bible, screenplay, shot list, prompts, continuity and production report.
+- Project scaffolding and diagnostics: `python scripts/studio.py new --title "Film title" --duration 3`, `python scripts/studio.py doctor`.
+- fal.ai queue adapter for configurable video models: `providers/fal_video.py`.
+- ElevenLabs text-to-speech adapter: `providers/elevenlabs_tts.py`.
+- FFmpeg concat render helper.
+- Official YouTube Data API OAuth authorization and upload scripts. Upload visibility defaults to private.
+- FastAPI project/scene dashboard and OpenAI-compatible story-outline endpoint.
 
-## Run locally
+## Required connections
 
-1. Install Python 3.12 or newer.
-2. Create and activate a virtual environment.
-3. Install: `pip install -r requirements.txt`
-4. Copy `.env.example` to `.env` and optionally add an OpenAI-compatible provider key.
-5. Start: `uvicorn app.main:app --reload`
-6. Dashboard: `http://127.0.0.1:8000/dashboard`; API docs: `http://127.0.0.1:8000/docs`.
+A working full film requires provider credentials and model access. Configure fal.ai for video and ElevenLabs for voice. Image generation must be supplied by the connected agent's image tool or a separately configured image provider. YouTube upload requires Google Cloud OAuth Desktop credentials and one-time channel authorization.
 
-See [docs/SETUP.md](docs/SETUP.md).
+Read:
+- [Antigravity setup](docs/ANTIGRAVITY.md)
+- [Media provider setup](docs/MEDIA_PROVIDERS.md)
+- [YouTube setup](docs/YOUTUBE.md)
 
-## Docker
+Do not put API keys in chat or commit them. Keep them in local `.env`/secret storage. The exact fal.ai request fields depend on the selected model; test one short shot first.
 
-Copy `.env.example` to `.env`, then run `docker compose up --build`. The API and dashboard are served on port 8000.
+## Run the optional dashboard
 
-## Safety
+Python 3.12+:
+1. `pip install -r requirements.txt`
+2. Copy `.env.example` to `.env` and configure the services you use.
+3. `uvicorn app.main:app --reload`
+4. Open `http://127.0.0.1:8000/dashboard`.
 
-No automatic publishing or policy bypass is included. Future provider integrations must use authorized credentials, respect copyright and platform rules, and retain human review before publication. The intended creative direction is English-language short films for US/UK viewers; review each script and final output before release.
+## Honest limitations
 
-See [docs/ROADMAP.md](docs/ROADMAP.md).
+This repository does not include free video-generation credits or a bundled AI model. Generation is performed by the provider account you connect. The generic fal adapter supports queue-style models whose completed response contains HTTPS media URLs; models with unusual schemas need a model-specific adapter. Local FFmpeg assembly is CPU-based and does not require a dedicated GPU.
+
+YouTube publishing is never silently performed: obtain user approval for the exact title, channel, and visibility. The upload script requires an explicit `--approved` flag and defaults to private.
+
+## Tests
+
+Run `pytest`. CI runs the test suite on pushes and pull requests.
