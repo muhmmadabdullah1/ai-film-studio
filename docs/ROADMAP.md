@@ -1,27 +1,20 @@
-# Roadmap
+# Roadmap and implementation status
 
-## Phase 1 — Foundation (implemented)
-- FastAPI service and interactive API documentation
-- SQLite persistence for projects and scenes
-- Browser dashboard for project overview
-- Scene create/list/delete API
-- Docker development setup
-- Health endpoint and GitHub Actions test workflow
+## Included
+- FastAPI project/scene tracker and dashboard.
+- OpenAI-compatible story-outline endpoint.
+- Antigravity skill instructions at root and under .agent/skills.
+- Project scaffolding and CPU-based FFmpeg concat export helper.
+- fal.ai queue-based video adapter; model-specific fields can be configured.
+- ElevenLabs text-to-speech adapter.
+- YouTube Data API OAuth authorization and upload helper with explicit approval gate; private visibility is default.
+- GitHub Actions tests.
 
-## Phase 2 — Creative workflow
-- Story brief and screenplay drafting with a selectable LLM provider
-- Scene breakdown, shot list, and storyboard prompt generation
-- Editable scene timeline and asset tracking
-- Human approval gates and revision history
+## External requirements / remaining limitations
+- Image generation uses the connected Antigravity image tool; no separate image vendor adapter is bundled.
+- fal.ai models have different request schemas. Select a model and configure its required fields.
+- End-to-end execution inside a live Antigravity installation has not yet been verified.
+- Full production requires provider credentials/credits and FFmpeg.
+- YouTube OAuth requires Google Cloud setup and one-time channel authorization.
 
-## Phase 3 — Media generation
-- Configurable image/video and voice providers
-- Background jobs, retries, progress tracking, and cost limits
-- Asset storage and render/export orchestration
-
-## Phase 4 — Publishing
-- Optional YouTube OAuth publishing
-- Optional WhatsApp notifications
-- Upload checklist, rights review, and human approval
-
-External integrations must never claim completion until the provider confirms success. Secrets stay in environment variables. Publishing remains disabled until explicit authorization and credentials are configured. No policy-evasion features are planned.
+Never claim media generation or upload succeeded without actual files/API confirmation. Obtain approval before every YouTube upload.
