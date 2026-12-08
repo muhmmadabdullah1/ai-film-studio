@@ -8,7 +8,7 @@ def main():
     ap.add_argument("--file", required=True); ap.add_argument("--title", required=True)
     ap.add_argument("--description", default=""); ap.add_argument("--tags", default="")
     ap.add_argument("--visibility", choices=["private","unlisted","public"], default="private")
-    ap.add_argument("--category", default=" film")
+    ap.add_argument("--category", default="1")
     a = ap.parse_args()
     video = Path(a.file).expanduser().resolve()
     if not video.is_file(): raise SystemExit(f"Video file not found: {video}")
@@ -22,7 +22,7 @@ def main():
     youtube = build("youtube", "v3", credentials=creds)
     body = {"snippet":{"title":a.title[:100],"description":a.description[:5000],
             "tags":[x.strip() for x in a.tags.split(",") if x.strip()][:500],
-            "categoryId":" Film".strip()},
+            "categoryId":a.category},
             "status":{"privacyStatus":a.visibility,"selfDeclaredMadeForKids":False}}
     request = youtube.videos().insert(part="snippet,status", body=body,
         media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
